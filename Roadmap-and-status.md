@@ -45,9 +45,13 @@ rather than as a mystery three phases later.
 - Self-test suites for the GDT, the PIC and the IDT, registered by the
   architecture at init and run at boot.
 
-What the phase still owes, as its README line says, is the hardware interrupt
-side: the periodic timer and the keyboard. Plus the gaps already written down
-as issues — see the milestone.
+- A periodic timer: the 8254 channel 0 at 100 Hz on IRQ 0, with a 64-bit tick
+  counter that a 32-bit machine can read without ever catching it half updated.
+  Every boot proves the tick arrives; the rate itself was measured once against
+  a real clock, 3900 ticks in 39.000 s.
+
+What the phase still owes is the keyboard, plus the gaps already written down as
+issues — see the milestone.
 
 ## Milestones
 

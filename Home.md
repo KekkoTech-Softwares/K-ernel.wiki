@@ -27,7 +27,11 @@ Phase 3 (interrupts) is in progress. What a build off `main` does today:
   remapped onto), and the remaining 208 are deliberately left not present, so
   an unexpected vector faults instead of jumping into nothing;
 - remaps the 8259A PIC pair off the exception vectors, onto vector 32 and up,
-  and leaves every line masked;
+  and leaves every line masked until a driver claims one;
+- programs the 8254 timer at 100 Hz on IRQ 0 and enables interrupts, with a
+  64-bit tick counter a 32-bit machine can read without ever catching it half
+  updated. Every boot proves the tick really arrives before going on; the rate
+  itself was measured once against a real clock, 3900 ticks in 39.000 s;
 - turns an unhandled exception into something readable instead of a reset: the
   vector with its Intel mnemonic, a full register dump, then a halt;
 - runs a self-test suite at every boot, which asks the hardware what it
@@ -37,8 +41,8 @@ Phase 3 (interrupts) is in progress. What a build off `main` does today:
 
 What does **not** exist yet, so nobody goes looking for it: no paging, no heap,
 no user space or ring 3, no scheduler, no filesystem, no shell, no keyboard
-input. Interrupts are still disabled at boot — exceptions work, device IRQs
-have nowhere to go yet.
+input. The timer is the only device with a handler behind it; every other
+interrupt line is masked.
 
 ## How this wiki is organised
 
